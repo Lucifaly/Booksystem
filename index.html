@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management System - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --success-color: #2ecc71;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* --- AUTHENTICATION STYLES --- */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--light-color);
+        }
+
+        .auth-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .auth-container h2 {
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+
+        /* --- END AUTH STYLES --- */
+
+        /* --- APP STYLES --- */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .book-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-cover {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 12px;
+            color: #7f8c8d;
+        }
+
+        .search-box input {
+            padding-left: 40px;
+        }
+
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .book-detail-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stats-card {
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-card i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stats-card.total {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .stats-card.available {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .stats-card.borrowed {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+
+        .stats-card.reserved {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .profile-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .profile-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        /* Profile Modal Styles */
+        .profile-modal .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .profile-info {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .profile-info-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .change-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid #eee;
+        }
+
+        .password-strength {
+            height: 5px;
+            border-radius: 3px;
+            margin-top: 5px;
+            background: #eee;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Password toggle eye icon */
+        .password-toggle {
+            cursor: pointer;
+            background: none;
+            border: 1px solid #ced4da;
+            border-left: none;
+            border-radius: 0 0.375rem 0.375rem 0;
+        }
+
+        .password-toggle:hover {
+            background-color: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                justify-content: flex-start;
+                margin-top: 15px;
+            }
+
+            .auth-container {
+                padding: 25px;
+                margin: 15px;
+            }
+        }
+
+        /* Alert Styles */
+        .alert {
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Authentication Area -->
+    <div id="authArea" class="auth-wrapper">
+        <div class="auth-container">
+            <h2 class="text-center"><i class="fas fa-book-reader"></i> BMS Access</h2>
+
+            <ul class="nav nav-pills nav-fill mb-3" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-login-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-login" type="button" role="tab" aria-controls="pills-login"
+                        aria-selected="true">Login</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-register-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-register" type="button" role="tab" aria-controls="pills-register"
+                        aria-selected="false">Register</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-login" role="tabpanel"
+                    aria-labelledby="pills-login-tab" tabindex="0">
+                    <div id="loginAlert" class="alert" style="display: none;"></div>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="loginPassword"
+                                    placeholder="Enter your password" required>
+                                <button class="btn btn-outline-secondary password-toggle" type="button"
+                                    id="toggleLoginPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                        <div class="text-center mt-3">
+                            <small class="text-muted">Default admin: admin@example.com / Admin123</small>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane fade" id="pills-register" role="tabpanel" aria-labelledby="pills-register-tab"
+                    tabindex="0">
+                    <div id="registerAlert" class="alert" style="display: none;"></div>
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="registerName" class="form-label">Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="registerName"
+                                    placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">Email address</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="registerEmail"
+                                    placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="registerPassword" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="registerPassword"
+                                    placeholder="Create a password" required>
+                                <button class="btn btn-outline-secondary password-toggle" type="button"
+                                    id="toggleRegisterPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength mt-2">
+                                <div class="password-strength-bar" id="registerPasswordStrength"></div>
+                            </div>
+                            <small class="text-muted">Password must be at least 8 characters with letters and
+                                numbers</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Area -->
+    <div id="mainAppArea" style="display: none;">
+        <div class="header">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h1><i class="fas fa-book"></i> Book Management System</h1>
+                        <p class="lead mb-0" id="welcomeMe">View & Manage Library Books</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="nav-buttons">
+                            <button id="profileBtn" class="btn profile-btn">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </button>
+                            <div class="modal-footer">
+                                <a href="logindasboard.html" class="btn btn-secondary">Dashboard</a>
+                            </div>
+                            <button id="logoutBtn" class="btn btn-outline-light">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                            
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Alert Container -->
+            <div id="appAlert" class="alert" style="display: none;"></div>
+
+            <!-- Statistics Cards -->
+            <div class="row mb-4" id="statsContainer"></div>
+
+            <!-- Search and Filter Section -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="form-control" id="bookSearch"
+                            placeholder="Search books by title, author, or ISBN...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="Technology">Technology</option>
+                        <option value="History">History</option>
+                        <option value="Biography">Biography</option>
+                        <option value="Children">Children</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Borrowed">Borrowed</option>
+                        <option value="Reserved">Reserved</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Books Grid -->
+            <div class="row" id="booksGrid"></div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="text-center mt-5" style="display: none;">
+                <i class="fas fa-book-open fa-3x text-muted mb-3"></i>
+                <h3 class="text-muted">No books found</h3>
+                <p class="text-muted">Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Book Details Modal -->
+    <div class="modal fade" id="viewBookModal" tabindex="-1" aria-labelledby="viewBookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewBookModalLabel">Book Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="viewBookModalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade profile-modal" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="profileModalLabel"><i class="fas fa-user-cog"></i> My Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="profile-info">
+                        <h6><i class="fas fa-info-circle"></i> Account Information</h6>
+                        <div class="profile-info-item">
+                            <strong><i class="fas fa-user"></i> Name:</strong>
+                            <span id="profileName">Loading...</span>
+                        </div>
+                        <div class="profile-info-item">
+                            <strong><i class="fas fa-envelope"></i> Email:</strong>
+                            <span id="profileEmail">Loading...</span>
+                        </div>
+                        <div class="profile-info-item">
+                            <strong><i class="fas fa-calendar-alt"></i> Member Since:</strong>
+                            <span id="profileJoinDate">Loading...</span>
+                        </div>
+                    </div>
+
+                    <!-- Change Email Section -->
+                    <div class="change-section">
+                        <h6><i class="fas fa-envelope"></i> Change Email Address</h6>
+                        <div id="emailChangeAlert" class="alert" style="display: none;"></div>
+                        <form id="changeEmailForm">
+                            <div class="mb-3">
+                                <label for="currentPasswordEmail" class="form-label">Current Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="currentPasswordEmail"
+                                        placeholder="Enter current password" required>
+                                    <button class="btn btn-outline-secondary password-toggle" type="button"
+                                        id="toggleCurrentPasswordEmail">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="newEmail" class="form-label">New Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                    <input type="email" class="form-control" id="newEmail" placeholder="Enter new email"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirmNewEmail" class="form-label">Confirm New Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                    <input type="email" class="form-control" id="confirmNewEmail"
+                                        placeholder="Confirm new email" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Email
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Change Password Section -->
+                    <div class="change-section">
+                        <h6><i class="fas fa-key"></i> Change Password</h6>
+                        <div id="passwordChangeAlert" class="alert" style="display: none;"></div>
+                        <form id="changePasswordForm">
+                            <div class="mb-3">
+                                <label for="currentPassword" class="form-label">Current Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="currentPassword"
+                                        placeholder="Enter current password" required>
+                                    <button class="btn btn-outline-secondary password-toggle" type="button"
+                                        id="toggleCurrentPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="newPassword" class="form-label">New Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="newPassword"
+                                        placeholder="Enter new password" required>
+                                    <button class="btn btn-outline-secondary password-toggle" type="button"
+                                        id="toggleNewPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="password-strength mt-2">
+                                    <div class="password-strength-bar" id="newPasswordStrength"></div>
+                                </div>
+                                <small class="text-muted">Password must be at least 8 characters with letters and
+                                    numbers</small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="confirmNewPassword"
+                                        placeholder="Confirm new password" required>
+                                    <button class="btn btn-outline-secondary password-toggle" type="button"
+                                        id="toggleConfirmPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Password
+                            </button>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            // --- USER MANAGEMENT CLASS ---
+            class UserManager {
+                constructor() {
+                    this.users = [];
+                    this.currentUser = null;
+                    this.loadUsers();
+                }
+
+                loadUsers() {
+                    const storedUsers = localStorage.getItem('libraryUsers');
+                    if (storedUsers) {
+                        this.users = JSON.parse(storedUsers);
+                    } else {
+                        // Create default admin user
+                        this.users = [{
+                            id: 1,
+                            name: 'Admin User',
+                            email: 'admin@example.com',
+                            password: 'Admin123', // Default password
+                            joinDate: new Date().toISOString().split('T')[0]
+                        }];
+                        this.saveUsers();
+                    }
+                }
+
+                saveUsers() {
+                    localStorage.setItem('libraryUsers', JSON.stringify(this.users));
+                }
+
+                login(email, password) {
+                    const user = this.users.find(u => u.email === email && u.password === password);
+                    if (user) {
+                        this.currentUser = user;
+                        localStorage.setItem('currentUser', JSON.stringify(user));
+                        return { success: true, user };
+                    }
+                    return { success: false, message: 'Invalid email or password' };
+                }
+
+                register(name, email, password) {
+                    // Check if email already exists
+                    if (this.users.find(u => u.email === email)) {
+                        return { success: false, message: 'Email already registered' };
+                    }
+
+                    // Validate password strength
+                    if (!this.validatePassword(password)) {
+                        return { success: false, message: 'Password must be at least 8 characters with letters and numbers' };
+                    }
+
+                    const newUser = {
+                        id: this.users.length + 1,
+                        name,
+                        email,
+                        password,
+                        joinDate: new Date().toISOString().split('T')[0]
+                    };
+
+                    this.users.push(newUser);
+                    this.saveUsers();
+                    this.currentUser = newUser;
+                    localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+                    return { success: true, user: newUser };
+                }
+
+                changeEmail(userId, currentPassword, newEmail) {
+                    const user = this.users.find(u => u.id === userId);
+
+                    if (!user) {
+                        return { success: false, message: 'User not found' };
+                    }
+
+                    if (user.password !== currentPassword) {
+                        return { success: false, message: 'Current password is incorrect' };
+                    }
+
+                    // Check if new email is already taken
+                    if (this.users.find(u => u.email === newEmail && u.id !== userId)) {
+                        return { success: false, message: 'Email already in use by another account' };
+                    }
+
+                    user.email = newEmail;
+                    this.saveUsers();
+
+                    // Update current user if they're the one changing
+                    if (this.currentUser && this.currentUser.id === userId) {
+                        this.currentUser.email = newEmail;
+                        localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+                    }
+
+                    return { success: true, message: 'Email updated successfully' };
+                }
+
+                changePassword(userId, currentPassword, newPassword) {
+                    const user = this.users.find(u => u.id === userId);
+
+                    if (!user) {
+                        return { success: false, message: 'User not found' };
+                    }
+
+                    if (user.password !== currentPassword) {
+                        return { success: false, message: 'Current password is incorrect' };
+                    }
+
+                    // Validate new password
+                    if (!this.validatePassword(newPassword)) {
+                        return { success: false, message: 'Password must be at least 8 characters with letters and numbers' };
+                    }
+
+                    user.password = newPassword;
+                    this.saveUsers();
+
+                    // Update current user if they're the one changing
+                    if (this.currentUser && this.currentUser.id === userId) {
+                        this.currentUser.password = newPassword;
+                        localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+                    }
+
+                    return { success: true, message: 'Password updated successfully' };
+                }
+
+                validatePassword(password) {
+                    // At least 8 characters, contains letters and numbers
+                    const regex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/;
+                    return regex.test(password);
+                }
+
+                calculatePasswordStrength(password) {
+                    let strength = 0;
+
+                    if (password.length >= 8) strength += 25;
+                    if (/[a-z]/.test(password)) strength += 25;
+                    if (/[A-Z]/.test(password)) strength += 25;
+                    if (/[0-9]/.test(password)) strength += 25;
+
+                    return strength;
+                }
+
+                logout() {
+                    this.currentUser = null;
+                    localStorage.removeItem('currentUser');
+                }
+
+                getCurrentUser() {
+                    if (!this.currentUser) {
+                        const storedUser = localStorage.getItem('currentUser');
+                        if (storedUser) {
+                            this.currentUser = JSON.parse(storedUser);
+                        }
+                    }
+                    return this.currentUser;
+                }
+            }
+
+            // --- BOOK VIEW MANAGER CLASS ---
+            class BookViewManager {
+                constructor() {
+                    this.books = [];
+                }
+
+                init() {
+                    this.loadBooks();
+                    this.setupEventListeners();
+                    this.renderStats();
+                    this.renderBooksGrid();
+                }
+
+                loadBooks() {
+                    const storedBooks = localStorage.getItem('libraryBooks');
+                    if (storedBooks) {
+                        this.books = JSON.parse(storedBooks);
+                    } else {
+                        this.books = this.createSampleBooks();
+                        localStorage.setItem('libraryBooks', JSON.stringify(this.books));
+                    }
+                }
+
+                createSampleBooks() {
+                    return [
+                        {
+                            id: 1,
+                            title: "The Great Gatsby",
+                            author: "F. Scott Fitzgerald",
+                            isbn: "9780743273565",
+                            category: "Fiction",
+                            status: "Available",
+                            cover: "https://via.placeholder.com/200x300/3498db/ffffff?text=The+Great+Gatsby",
+                            publisher: "Scribner",
+                            publishedDate: "1925-04-10",
+                            pages: 180,
+                            language: "English",
+                            description: "A classic novel of the Jazz Age, telling the story of the mysterious millionaire Jay Gatsby and his obsession with the beautiful Daisy Buchanan."
+                        },
+                        {
+                            id: 2,
+                            title: "To Kill a Mockingbird",
+                            author: "Harper Lee",
+                            isbn: "9780061120084",
+                            category: "Fiction",
+                            status: "Borrowed",
+                            cover: "https://via.placeholder.com/200x300/2ecc71/ffffff?text=To+Kill+a+Mockingbird",
+                            publisher: "J.B. Lippincott & Co.",
+                            publishedDate: "1960-07-11",
+                            pages: 281,
+                            language: "English",
+                            description: "A gripping tale of racial injustice and childhood innocence in the American South."
+                        },
+                        {
+                            id: 3,
+                            title: "1984",
+                            author: "George Orwell",
+                            isbn: "9780451524935",
+                            category: "Fiction",
+                            status: "Available",
+                            cover: "https://via.placeholder.com/200x300/e74c3c/ffffff?text=1984",
+                            publisher: "Secker & Warburg",
+                            publishedDate: "1949-06-08",
+                            pages: 328,
+                            language: "English",
+                            description: "A dystopian social science fiction novel about totalitarian control and thought control."
+                        },
+                        {
+                            id: 4,
+                            title: "A Brief History of Time",
+                            author: "Stephen Hawking",
+                            isbn: "9780553380163",
+                            category: "Science",
+                            status: "Available",
+                            cover: "https://via.placeholder.com/200x300/9b59b6/ffffff?text=A+Brief+History+of+Time",
+                            publisher: "Bantam Books",
+                            publishedDate: "1988-01-01",
+                            pages: 256,
+                            language: "English",
+                            description: "A popular science book about cosmology, the origin and fate of the universe."
+                        },
+                        {
+                            id: 5,
+                            title: "The Lean Startup",
+                            author: "Eric Ries",
+                            isbn: "9780307887894",
+                            category: "Technology",
+                            status: "Reserved",
+                            cover: "https://via.placeholder.com/200x300/f39c12/ffffff?text=The+Lean+Startup",
+                            publisher: "Crown Business",
+                            publishedDate: "2011-09-13",
+                            pages: 336,
+                            language: "English",
+                            description: "How today's entrepreneurs use continuous innovation to create radically successful businesses."
+                        },
+                        {
+                            id: 6,
+                            title: "Sapiens: A Brief History of Humankind",
+                            author: "Yuval Noah Harari",
+                            isbn: "9780062316097",
+                            category: "History",
+                            status: "Available",
+                            cover: "https://via.placeholder.com/200x300/3498db/ffffff?text=Sapiens",
+                            publisher: "Harper",
+                            publishedDate: "2014-02-10",
+                            pages: 443,
+                            language: "English",
+                            description: "Explores the history of humankind from the evolution of archaic human species in the Stone Age up to the twenty-first century."
+                        }
+                    ];
+                }
+
+                setupEventListeners() {
+                    // Remove old listeners to prevent multiple calls
+                    const searchInput = document.getElementById('bookSearch');
+                    const categoryFilter = document.getElementById('categoryFilter');
+                    const statusFilter = document.getElementById('statusFilter');
+
+                    if (searchInput) searchInput.oninput = null;
+                    if (categoryFilter) categoryFilter.onchange = null;
+                    if (statusFilter) statusFilter.onchange = null;
+
+                    // Re-add listeners
+                    if (searchInput) searchInput.addEventListener('input', () => this.filterBooks());
+                    if (categoryFilter) categoryFilter.addEventListener('change', () => this.filterBooks());
+                    if (statusFilter) statusFilter.addEventListener('change', () => this.filterBooks());
+                }
+
+                renderStats() {
+                    const statsContainer = document.getElementById('statsContainer');
+                    if (!statsContainer) return;
+
+                    const totalBooks = this.books.length;
+                    const availableBooks = this.books.filter(book => book.status === 'Available').length;
+                    const borrowedBooks = this.books.filter(book => book.status === 'Borrowed').length;
+                    const reservedBooks = this.books.filter(book => book.status === 'Reserved').length;
+
+                    statsContainer.innerHTML = `
+                    <div class="col-md-3">
+                        <div class="stats-card total">
+                            <i class="fas fa-book"></i>
+                            <h3>${totalBooks}</h3>
+                            <p>Total Books</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card available">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>${availableBooks}</h3>
+                            <p>Available</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card borrowed">
+                            <i class="fas fa-exchange-alt"></i>
+                            <h3>${borrowedBooks}</h3>
+                            <p>Borrowed</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card reserved">
+                            <i class="fas fa-clock"></i>
+                            <h3>${reservedBooks}</h3>
+                            <p>Reserved</p>
+                        </div>
+                    </div>
+                `;
+                }
+
+                renderBooksGrid() {
+                    this.filterBooks();
+                }
+
+                filterBooks() {
+                    const searchInput = document.getElementById('bookSearch');
+                    const categoryFilter = document.getElementById('categoryFilter');
+                    const statusFilter = document.getElementById('statusFilter');
+
+                    if (!searchInput || !categoryFilter || !statusFilter) return;
+
+                    const searchTerm = searchInput.value.toLowerCase();
+                    const categoryValue = categoryFilter.value;
+                    const statusValue = statusFilter.value;
+
+                    const filteredBooks = this.books.filter(book => {
+                        const matchesSearch = book.title.toLowerCase().includes(searchTerm) ||
+                            book.author.toLowerCase().includes(searchTerm) ||
+                            book.isbn.includes(searchTerm);
+                        const matchesCategory = !categoryValue || book.category === categoryValue;
+                        const matchesStatus = !statusValue || book.status === statusValue;
+
+                        return matchesSearch && matchesCategory && matchesStatus;
+                    });
+
+                    this.renderFilteredBooksGrid(filteredBooks);
+                }
+
+                renderFilteredBooksGrid(filteredBooks) {
+                    const booksGrid = document.getElementById('booksGrid');
+                    const noResults = document.getElementById('noResults');
+
+                    if (!booksGrid || !noResults) return;
+
+                    booksGrid.innerHTML = '';
+
+                    if (filteredBooks.length === 0) {
+                        noResults.style.display = 'block';
+                        return;
+                    }
+
+                    noResults.style.display = 'none';
+
+                    filteredBooks.forEach(book => {
+                        const col = document.createElement('div');
+                        col.className = 'col-md-6 col-lg-4';
+
+                        let statusClass = '';
+                        let statusText = '';
+                        switch (book.status) {
+                            case 'Available':
+                                statusClass = 'bg-success';
+                                statusText = 'Available';
+                                break;
+                            case 'Borrowed':
+                                statusClass = 'bg-warning';
+                                statusText = 'Borrowed';
+                                break;
+                            case 'Reserved':
+                                statusClass = 'bg-info';
+                                statusText = 'Reserved';
+                                break;
+                            case 'Maintenance':
+                                statusClass = 'bg-secondary';
+                                statusText = 'Maintenance';
+                                break;
+                        }
+
+                        col.innerHTML = `
+                        <div class="card book-card h-100">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-4">
+                                        <img src="${book.cover}" alt="${book.title}" class="book-cover w-100">
+                                    </div>
+                                    <div class="col-8">
+                                        <h5 class="card-title">${book.title}</h5>
+                                        <p class="card-text text-muted">by ${book.author}</p>
+                                        <div class="mb-2">
+                                            <span class="badge ${statusClass}">${statusText}</span>
+                                            <span class="badge bg-light text-dark">${book.category}</span>
+                                        </div>
+                                        <p class="card-text small text-muted">
+                                            <strong>ISBN:</strong> ${book.isbn}<br>
+                                            ${book.pages ? `<strong>Pages:</strong> ${book.pages}<br>` : ''}
+                                            ${book.language ? `<strong>Language:</strong> ${book.language}` : ''}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <div class="action-buttons">
+                                    <button class="btn btn-sm btn-outline-primary view-book-btn" data-id="${book.id}">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                        booksGrid.appendChild(col);
+                    });
+
+                    // Add event listeners to buttons
+                    document.querySelectorAll('.view-book-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const bookId = parseInt(btn.getAttribute('data-id'));
+                            this.viewBookDetails(this.books.find(b => b.id === bookId));
+                        });
+                    });
+                }
+
+                viewBookDetails(book) {
+                    let statusClass = '';
+                    switch (book.status) {
+                        case 'Available':
+                            statusClass = 'bg-success';
+                            break;
+                        case 'Borrowed':
+                            statusClass = 'bg-warning';
+                            break;
+                        case 'Reserved':
+                            statusClass = 'bg-info';
+                            break;
+                        case 'Maintenance':
+                            statusClass = 'bg-secondary';
+                            break;
+                    }
+
+                    const modalBody = document.getElementById('viewBookModalBody');
+                    modalBody.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <img src="${book.cover}" alt="${book.title}" class="img-fluid rounded" style="max-height: 300px;">
+                        </div>
+                        <div class="col-md-8">
+                            <h4>${book.title}</h4>
+                            <p class="text-muted">by ${book.author}</p>
+                            
+                            <div class="book-detail-item">
+                                <strong>ISBN:</strong> ${book.isbn}
+                            </div>
+                            <div class="book-detail-item">
+                                <strong>Category:</strong> ${book.category}
+                            </div>
+                            <div class="book-detail-item">
+                                <strong>Status:</strong> <span class="badge ${statusClass}">${book.status}</span>
+                            </div>
+                            ${book.publisher ? `<div class="book-detail-item"><strong>Publisher:</strong> ${book.publisher}</div>` : ''}
+                            ${book.publishedDate ? `<div class="book-detail-item"><strong>Published Date:</strong> ${book.publishedDate}</div>` : ''}
+                            ${book.pages ? `<div class="book-detail-item"><strong>Pages:</strong> ${book.pages}</div>` : ''}
+                            ${book.language ? `<div class="book-detail-item"><strong>Language:</strong> ${book.language}</div>` : ''}
+                            ${book.description ? `<div class="book-detail-item"><strong>Description:</strong> ${book.description}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+
+                    const viewModal = new bootstrap.Modal(document.getElementById('viewBookModal'));
+                    viewModal.show();
+                }
+            }
+
+            // --- APPLICATION MANAGER ---
+            class AppManager {
+                constructor() {
+                    this.userManager = new UserManager();
+                    this.bookViewManager = new BookViewManager();
+                    this.init();
+                }
+
+                init() {
+                    this.setupEventListeners();
+                    this.checkAuth();
+                    this.setupPasswordToggles();
+                    this.setupTabListeners();
+                }
+
+                setupEventListeners() {
+                    // Login form
+                    const loginForm = document.getElementById('loginForm');
+                    if (loginForm) {
+                        loginForm.addEventListener('submit', (e) => this.handleLogin(e));
+                    }
+
+                    // Register form
+                    const registerForm = document.getElementById('registerForm');
+                    if (registerForm) {
+                        registerForm.addEventListener('submit', (e) => this.handleRegister(e));
+                    }
+
+                    // Logout button
+                    const logoutBtn = document.getElementById('logoutBtn');
+                    if (logoutBtn) {
+                        logoutBtn.addEventListener('click', () => this.handleLogout());
+                    }
+
+                    // Profile button
+                    const profileBtn = document.getElementById('profileBtn');
+                    if (profileBtn) {
+                        profileBtn.addEventListener('click', () => this.showProfileModal());
+                    }
+
+                    // Profile modal forms
+                    const changeEmailForm = document.getElementById('changeEmailForm');
+                    if (changeEmailForm) {
+                        changeEmailForm.addEventListener('submit', (e) => this.handleChangeEmail(e));
+                    }
+
+                    const changePasswordForm = document.getElementById('changePasswordForm');
+                    if (changePasswordForm) {
+                        changePasswordForm.addEventListener('submit', (e) => this.handleChangePassword(e));
+                    }
+
+                    // Password strength indicator
+                    const registerPassword = document.getElementById('registerPassword');
+                    if (registerPassword) {
+                        registerPassword.addEventListener('input', (e) => this.updatePasswordStrength(e.target.value, 'registerPasswordStrength'));
+                    }
+
+                    const newPassword = document.getElementById('newPassword');
+                    if (newPassword) {
+                        newPassword.addEventListener('input', (e) => this.updatePasswordStrength(e.target.value, 'newPasswordStrength'));
+                    }
+                }
+
+                setupTabListeners() {
+                    // Clear forms when switching tabs
+                    const loginTab = document.getElementById('pills-login-tab');
+                    const registerTab = document.getElementById('pills-register-tab');
+
+                    if (loginTab) {
+                        loginTab.addEventListener('click', () => {
+                            this.hideAlerts(['loginAlert', 'registerAlert']);
+                            document.getElementById('loginForm')?.reset();
+                        });
+                    }
+
+                    if (registerTab) {
+                        registerTab.addEventListener('click', () => {
+                            this.hideAlerts(['loginAlert', 'registerAlert']);
+                            document.getElementById('registerForm')?.reset();
+                            this.updatePasswordStrength('', 'registerPasswordStrength');
+                        });
+                    }
+                }
+
+                hideAlerts(alertIds) {
+                    alertIds.forEach(id => {
+                        const alert = document.getElementById(id);
+                        if (alert) {
+                            alert.style.display = 'none';
+                            alert.innerHTML = '';
+                        }
+                    });
+                }
+
+                setupPasswordToggles() {
+                    // Login form password toggle
+                    this.setupToggle('toggleLoginPassword', 'loginPassword');
+
+                    // Register form password toggle
+                    this.setupToggle('toggleRegisterPassword', 'registerPassword');
+
+                    // Profile modal password toggles
+                    this.setupToggle('toggleCurrentPasswordEmail', 'currentPasswordEmail');
+                    this.setupToggle('toggleCurrentPassword', 'currentPassword');
+                    this.setupToggle('toggleNewPassword', 'newPassword');
+                    this.setupToggle('toggleConfirmPassword', 'confirmNewPassword');
+                }
+
+                setupToggle(toggleId, passwordFieldId) {
+                    const toggleBtn = document.getElementById(toggleId);
+                    if (toggleBtn) {
+                        toggleBtn.addEventListener('click', () => {
+                            this.togglePasswordVisibility(passwordFieldId, toggleId);
+                        });
+                    }
+                }
+
+                togglePasswordVisibility(passwordFieldId, toggleButtonId) {
+                    const passwordField = document.getElementById(passwordFieldId);
+                    const toggleButton = document.getElementById(toggleButtonId);
+
+                    if (!passwordField || !toggleButton) return;
+
+                    if (passwordField.type === 'password') {
+                        passwordField.type = 'text';
+                        toggleButton.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                    } else {
+                        passwordField.type = 'password';
+                        toggleButton.innerHTML = '<i class="fas fa-eye"></i>';
+                    }
+                }
+
+                updatePasswordStrength(password, strengthBarId) {
+                    const strengthBar = document.getElementById(strengthBarId);
+                    if (!strengthBar) return;
+
+                    const strength = this.userManager.calculatePasswordStrength(password);
+
+                    strengthBar.style.width = `${strength}%`;
+
+                    if (strength < 50) {
+                        strengthBar.style.backgroundColor = '#e74c3c'; // Red
+                    } else if (strength < 75) {
+                        strengthBar.style.backgroundColor = '#f39c12'; // Orange
+                    } else {
+                        strengthBar.style.backgroundColor = '#2ecc71'; // Green
+                    }
+                }
+
+                showAlert(message, type, containerId) {
+                    const alertContainer = document.getElementById(containerId);
+                    if (!alertContainer) return;
+
+                    let alertClass = 'alert-info';
+                    let icon = 'info-circle';
+
+                    if (type === 'success') {
+                        alertClass = 'alert-success';
+                        icon = 'check-circle';
+                    } else if (type === 'error') {
+                        alertClass = 'alert-danger';
+                        icon = 'exclamation-circle';
+                    } else if (type === 'warning') {
+                        alertClass = 'alert-warning';
+                        icon = 'exclamation-triangle';
+                    }
+
+                    alertContainer.innerHTML = `
+                    <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                        <i class="fas fa-${icon} me-2"></i> ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+                    alertContainer.style.display = 'block';
+
+                    // Auto-hide after 5 seconds
+                    setTimeout(() => {
+                        if (alertContainer.firstChild) {
+                            alertContainer.style.display = 'none';
+                        }
+                    }, 5000);
+                }
+
+                checkAuth() {
+                    const currentUser = this.userManager.getCurrentUser();
+                    const authArea = document.getElementById('authArea');
+                    const mainAppArea = document.getElementById('mainAppArea');
+                    const welcomeMessage = document.getElementById('welcomeMessage');
+
+                    if (currentUser) {
+                        if (authArea) authArea.style.display = 'none';
+                        if (mainAppArea) mainAppArea.style.display = 'block';
+                        if (welcomeMessage) welcomeMessage.textContent = `Welcome back, ${currentUser.name}!`;
+                        this.bookViewManager.init();
+                    } else {
+                        if (authArea) authArea.style.display = 'flex';
+                        if (mainAppArea) mainAppArea.style.display = 'none';
+                        // Clear forms
+                        document.getElementById('loginForm')?.reset();
+                        document.getElementById('registerForm')?.reset();
+                        this.hideAlerts(['loginAlert', 'registerAlert']);
+                    }
+                }
+
+                handleLogin(e) {
+                    e.preventDefault();
+
+                    const email = document.getElementById('loginEmail')?.value;
+                    const password = document.getElementById('loginPassword')?.value;
+
+                    if (!email || !password) {
+                        this.showAlert('Please fill in all fields', 'error', 'loginAlert');
+                        return;
+                    }
+
+                    const result = this.userManager.login(email, password);
+
+                    if (result.success) {
+                        this.showAlert('Login successful!', 'success', 'loginAlert');
+                        setTimeout(() => {
+                            this.checkAuth();
+                        }, 1000);
+                    } else {
+                        this.showAlert(result.message, 'error', 'loginAlert');
+                    }
+                }
+
+                handleRegister(e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('registerName')?.value;
+                    const email = document.getElementById('registerEmail')?.value;
+                    const password = document.getElementById('registerPassword')?.value;
+
+                    if (!name || !email || !password) {
+                        this.showAlert('Please fill in all fields', 'error', 'registerAlert');
+                        return;
+                    }
+
+                    const result = this.userManager.register(name, email, password);
+
+                    if (result.success) {
+                        this.showAlert('Registration successful! Welcome to Book Management System.', 'success', 'registerAlert');
+                        setTimeout(() => {
+                            this.checkAuth();
+                        }, 1000);
+                    } else {
+                        this.showAlert(result.message, 'error', 'registerAlert');
+                    }
+                }
+
+                handleLogout() {
+                    this.userManager.logout();
+                    this.showAlert('You have been logged out successfully.', 'success', 'appAlert');
+                    setTimeout(() => {
+                        this.checkAuth();
+                    }, 1000);
+                }
+
+                showProfileModal() {
+                    const currentUser = this.userManager.getCurrentUser();
+                    if (!currentUser) return;
+
+                    // Update profile information
+                    const profileName = document.getElementById('profileName');
+                    const profileEmail = document.getElementById('profileEmail');
+                    const profileJoinDate = document.getElementById('profileJoinDate');
+
+                    if (profileName) profileName.textContent = currentUser.name;
+                    if (profileEmail) profileEmail.textContent = currentUser.email;
+                    if (profileJoinDate) profileJoinDate.textContent = currentUser.joinDate;
+
+                    // Clear forms
+                    document.getElementById('changeEmailForm')?.reset();
+                    document.getElementById('changePasswordForm')?.reset();
+
+                    // Hide alerts
+                    const emailChangeAlert = document.getElementById('emailChangeAlert');
+                    const passwordChangeAlert = document.getElementById('passwordChangeAlert');
+                    if (emailChangeAlert) emailChangeAlert.style.display = 'none';
+                    if (passwordChangeAlert) passwordChangeAlert.style.display = 'none';
+
+                    // Reset password strength indicator
+                    this.updatePasswordStrength('', 'newPasswordStrength');
+
+                    // Show modal
+                    const profileModal = new bootstrap.Modal(document.getElementById('profileModal'));
+                    profileModal.show();
+                }
+
+                handleChangeEmail(e) {
+                    e.preventDefault();
+
+                    const currentUser = this.userManager.getCurrentUser();
+                    if (!currentUser) return;
+
+                    const currentPassword = document.getElementById('currentPasswordEmail')?.value;
+                    const newEmail = document.getElementById('newEmail')?.value;
+                    const confirmNewEmail = document.getElementById('confirmNewEmail')?.value;
+
+                    // Validation
+                    if (!currentPassword || !newEmail || !confirmNewEmail) {
+                        this.showAlert('Please fill in all fields', 'error', 'emailChangeAlert');
+                        return;
+                    }
+
+                    if (newEmail !== confirmNewEmail) {
+                        this.showAlert('New email addresses do not match!', 'error', 'emailChangeAlert');
+                        return;
+                    }
+
+                    if (newEmail === currentUser.email) {
+                        this.showAlert('New email is the same as current email!', 'warning', 'emailChangeAlert');
+                        return;
+                    }
+
+                    const result = this.userManager.changeEmail(currentUser.id, currentPassword, newEmail);
+
+                    if (result.success) {
+                        this.showAlert(result.message, 'success', 'emailChangeAlert');
+                        // Update displayed email
+                        const profileEmail = document.getElementById('profileEmail');
+                        if (profileEmail) profileEmail.textContent = newEmail;
+                        // Update welcome message
+                        const welcomeMessage = document.getElementById('welcomeMessage');
+                        if (welcomeMessage) welcomeMessage.textContent = `Welcome back, ${currentUser.name}!`;
+                        // Clear form
+                        document.getElementById('changeEmailForm')?.reset();
+                    } else {
+                        this.showAlert(result.message, 'error', 'emailChangeAlert');
+                    }
+                }
+
+                handleChangePassword(e) {
+                    e.preventDefault();
+
+                    const currentUser = this.userManager.getCurrentUser();
+                    if (!currentUser) return;
+
+                    const currentPassword = document.getElementById('currentPassword')?.value;
+                    const newPassword = document.getElementById('newPassword')?.value;
+                    const confirmNewPassword = document.getElementById('confirmNewPassword')?.value;
+
+                    // Validation
+                    if (!currentPassword || !newPassword || !confirmNewPassword) {
+                        this.showAlert('Please fill in all fields', 'error', 'passwordChangeAlert');
+                        return;
+                    }
+
+                    if (newPassword !== confirmNewPassword) {
+                        this.showAlert('New passwords do not match!', 'error', 'passwordChangeAlert');
+                        return;
+                    }
+
+                    if (newPassword === currentPassword) {
+                        this.showAlert('New password cannot be the same as current password!', 'warning', 'passwordChangeAlert');
+                        return;
+                    }
+
+                    const result = this.userManager.changePassword(currentUser.id, currentPassword, newPassword);
+
+                    if (result.success) {
+                        this.showAlert(result.message, 'success', 'passwordChangeAlert');
+                        // Clear form
+                        document.getElementById('changePasswordForm')?.reset();
+                        // Reset password strength indicator
+                        this.updatePasswordStrength('', 'newPasswordStrength');
+                    } else {
+                        this.showAlert(result.message, 'error', 'passwordChangeAlert');
+                    }
+                }
+            }
+
+            // Initialize the application
+            const appManager = new AppManager();
+        </script>
+</body>
+
+</html>
